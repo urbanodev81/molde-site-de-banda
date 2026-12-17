@@ -64,7 +64,10 @@ watch(
                 </button>
             </header>
 
-            <main class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
+            <!-- pb-32: os botões fixos dos cantos (acessibilidade, relatar problema,
+                 "O que achou desta tela?") empilham até ~120 px; sem essa folga
+                 o fim da página (último item, botão Salvar) fica embaixo deles. -->
+            <main class="mx-auto w-full max-w-7xl px-4 pb-32 pt-6 sm:px-6 lg:pt-8">
                 <slot />
             </main>
         </div>

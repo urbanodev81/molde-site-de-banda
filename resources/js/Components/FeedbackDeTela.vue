@@ -75,7 +75,9 @@ function enviar() {
 </script>
 
 <template>
-    <div v-if="visivel" class="fixed bottom-4 right-4 z-30 print:hidden">
+    <!-- bottom-20: acima do botão de relatar problema (bottom-4 right-4, z-50),
+         que antes cobria esta pílula. Mesmo lugar do BHD. -->
+    <div v-if="visivel" class="fixed bottom-20 right-4 z-30 print:hidden">
         <button
             v-if="!aberto"
             type="button"
