@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import { router, usePage } from '@inertiajs/vue3';
 import { MessageSquareHeart, Star, X } from 'lucide-vue-next';
+import { caixaPwaVisivel } from '@/pwa';
 
 const pagina = usePage();
 
@@ -77,7 +78,14 @@ function enviar() {
 <template>
     <!-- bottom-20: acima do botão de relatar problema (bottom-4 right-4, z-50),
          que antes cobria esta pílula. Mesmo lugar do BHD. -->
-    <div v-if="visivel" class="fixed bottom-20 right-4 z-30 print:hidden">
+    <!-- Enquanto a caixa do PWA está na tela, a pílula se recolhe (ficaria
+         embaixo dela). Aberto, o painel fica e sobe para z-50, por cima da
+         caixa: a pessoa pode estar no meio do comentário (300). -->
+    <div
+        v-if="visivel && (aberto || !caixaPwaVisivel)"
+        class="fixed bottom-20 right-4 print:hidden"
+        :class="aberto ? 'z-50' : 'z-30'"
+    >
         <button
             v-if="!aberto"
             type="button"

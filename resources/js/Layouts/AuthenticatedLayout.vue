@@ -5,6 +5,7 @@ import { Menu, UserCircle2 } from 'lucide-vue-next';
 import Sidebar from '@/Components/Painel/Sidebar.vue';
 import MenuConta from '@/Components/Painel/MenuConta.vue';
 import AppAlert from '@/Components/AppAlert.vue';
+import { caixaPwaVisivel } from '@/pwa';
 
 const pagina = usePage();
 
@@ -66,8 +67,12 @@ watch(
 
             <!-- pb-32: os botões fixos dos cantos (acessibilidade, relatar problema,
                  "O que achou desta tela?") empilham até ~120 px; sem essa folga
-                 o fim da página (último item, botão Salvar) fica embaixo deles. -->
-            <main class="mx-auto w-full max-w-7xl px-4 pb-32 pt-6 sm:px-6 lg:pt-8">
+                 o fim da página (último item, botão Salvar) fica embaixo deles. pb-64 enquanto a caixa do PWA está
+                 na tela: no celular ela sobe até ~230 px do rodapé (300). -->
+            <main
+                class="mx-auto w-full max-w-7xl px-4 pt-6 sm:px-6 lg:pt-8"
+                :class="caixaPwaVisivel ? 'pb-64' : 'pb-32'"
+            >
                 <slot />
             </main>
         </div>

@@ -2,7 +2,7 @@
 import { usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import { Download, RefreshCw, X } from 'lucide-vue-next';
-import { aplicarVersaoNova, dispensarConvite, estadoPwa, instalar } from '@/pwa';
+import { aplicarVersaoNova, caixaPwaVisivel, dispensarConvite, estadoPwa, instalar } from '@/pwa';
 
 const pagina = usePage();
 
@@ -12,7 +12,7 @@ const autenticado = computed(() => Boolean(pagina.props.auth?.user));
 <template>
 
     <div
-        v-if="autenticado && (estadoPwa.podeInstalar || estadoPwa.temVersaoNova)"
+        v-if="autenticado && caixaPwaVisivel"
         aria-live="polite"
         class="fixed inset-x-4 bottom-20 z-40 sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-80"
     >

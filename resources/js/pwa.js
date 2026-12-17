@@ -1,4 +1,4 @@
-import { reactive } from 'vue';
+import { computed, reactive } from 'vue';
 
 export const estadoPwa = reactive({
 
@@ -10,6 +10,15 @@ export const estadoPwa = reactive({
 
     aguardando: null,
 });
+
+/**
+ * A caixa de instalar/atualizar está na tela? — 17/12/2026 (PENDENCIAS 300).
+ *
+ * No celular ela ocupa a largura toda acima do rodapé. Quem divide o canto com
+ * ela lê daqui: o feedback de tela se recolhe e o `<main>` dos layouts ganha
+ * folga extra, senão o fim da página (o botão Salvar) fica embaixo dela.
+ */
+export const caixaPwaVisivel = computed(() => estadoPwa.podeInstalar || estadoPwa.temVersaoNova);
 
 const CHAVE_DISPENSA = 'banda-pwa-dispensado';
 
